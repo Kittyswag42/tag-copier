@@ -18,6 +18,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import net.neoforged.neoforge.client.settings.KeyModifier;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 
@@ -28,8 +29,9 @@ public class ItemIdCopier {
     public static final KeyMapping COPY_ID = new KeyMapping(
             "key.itemidcopier.copy_id",
             KeyConflictContext.UNIVERSAL,
+            KeyModifier.CONTROL,
             InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_K,
+            GLFW.GLFW_KEY_C,
             "key.categories.itemidcopier");
 
     public ItemIdCopier(IEventBus modBus) {
@@ -45,7 +47,7 @@ public class ItemIdCopier {
     /** Inventory, chest, creative and similar screens: copy the item ID of the slot under the mouse. */
     private void onScreenKey(ScreenEvent.KeyPressed.Pre event) {
         if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)) return;
-        if (!COPY_ID.matches(event.getKeyCode(), event.getScanCode())) return;
+        if (!COPY_ID.isActiveAndMatches(InputConstants.getKey(event.getKeyCode(), event.getScanCode()))) return;
         // Don't steal the letter while typing in a search or rename box.
         if (screen.getFocused() instanceof EditBox box && box.canConsumeInput()) return;
         Slot slot = screen.getSlotUnderMouse();

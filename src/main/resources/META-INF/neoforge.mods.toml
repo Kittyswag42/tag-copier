@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="itemidcopier"
-version="0.3.0"
+version="0.3.1"
 displayName="Item ID Copier"
 description='Press a key while hovering an item to copy its item ID (like minecraft:oak_log) to the clipboard. Needs advanced tooltips (F3+H) on.'
 
