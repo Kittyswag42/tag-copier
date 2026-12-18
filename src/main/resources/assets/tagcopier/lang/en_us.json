@@ -1,0 +1,7 @@
+{
+  "key.tagcopier.copy_tags": "Copy item tags",
+  "key.categories.tagcopier": "Tag Copier",
+  "message.tagcopier.copied": "Copied %s tag(s)",
+  "message.tagcopier.none": "That item has no tags",
+  "message.tagcopier.need_advanced": "Turn on advanced tooltips (F3+H) to copy tags"
+}
