@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.inventory.Slot;
@@ -19,8 +20,6 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
-
-import java.util.stream.Collectors;
 
 @Mod(value = TagCopier.MODID, dist = Dist.CLIENT)
 public class TagCopier {
@@ -43,7 +42,7 @@ public class TagCopier {
         event.register(COPY_TAGS);
     }
 
-    /** Inventory, chest, creative and similar screens: copy the tags of the slot under the mouse. */
+    /** Inventory, chest, creative and similar screens: copy the item ID of the slot under the mouse. */
     private void onScreenKey(ScreenEvent.KeyPressed.Pre event) {
         if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)) return;
         if (!COPY_TAGS.matches(event.getKeyCode(), event.getScanCode())) return;
@@ -55,7 +54,7 @@ public class TagCopier {
         event.setCanceled(true);
     }
 
-    /** No screen open: copy the tags of the item in the main hand. */
+    /** No screen open: copy the item ID of the item in the main hand. */
     private void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) {
@@ -75,17 +74,9 @@ public class TagCopier {
             mc.player.displayClientMessage(Component.translatable("message.tagcopier.need_advanced"), true);
             return;
         }
-        String text = stack.getTags()
-                .map(tag -> "#" + tag.location())
-                .sorted()
-                .collect(Collectors.joining("\n"));
-        if (text.isEmpty()) {
-            mc.player.displayClientMessage(Component.translatable("message.tagcopier.none"), true);
-            return;
-        }
-        mc.keyboardHandler.setClipboard(text);
-        long count = text.lines().count();
-        mc.player.displayClientMessage(Component.translatable("message.tagcopier.copied", count), true);
+        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        mc.keyboardHandler.setClipboard(id);
+        mc.player.displayClientMessage(Component.translatable("message.tagcopier.copied", id), true);
         mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
     }
 }

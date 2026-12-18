@@ -4,9 +4,9 @@ license="MIT"
 
 [[mods]]
 modId="tagcopier"
-version="0.1.0"
+version="0.2.0"
 displayName="Tag Copier"
-description='Press a key while hovering an item to copy its item tags to the clipboard. Needs advanced tooltips (F3+H) on.'
+description='Press a key while hovering an item to copy its item ID (like minecraft:oak_log) to the clipboard. Needs advanced tooltips (F3+H) on.'
 
 [[dependencies.tagcopier]]
 modId="neoforge"
