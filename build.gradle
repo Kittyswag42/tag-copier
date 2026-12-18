@@ -3,9 +3,9 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.78'
 }
 
-version = '0.2.0'
-group = 'com.kittyswag.tagcopier'
-base { archivesName = 'tag-copier' }
+version = '0.3.0'
+group = 'com.kittyswag.itemidcopier'
+base { archivesName = 'item-id-copier' }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -15,7 +15,7 @@ neoForge {
         client { client() }
     }
     mods {
-        tagcopier { sourceSet sourceSets.main }
+        itemidcopier { sourceSet sourceSets.main }
     }
 }
 

@@ -4,4 +4,4 @@ pluginManagement {
         maven { url = 'https://maven.neoforged.net/releases' }
     }
 }
-rootProject.name = 'tag-copier'
+rootProject.name = 'item-id-copier'

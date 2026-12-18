@@ -1,6 +1,0 @@
-{
-  "key.tagcopier.copy_tags": "Copy item ID",
-  "key.categories.tagcopier": "Tag Copier",
-  "message.tagcopier.copied": "Copied %s",
-  "message.tagcopier.need_advanced": "Turn on advanced tooltips (F3+H) to copy the item ID"
-}

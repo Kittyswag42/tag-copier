@@ -1,0 +1,6 @@
+{
+  "key.itemidcopier.copy_id": "Copy item ID",
+  "key.categories.itemidcopier": "Item ID Copier",
+  "message.itemidcopier.copied": "Copied %s",
+  "message.itemidcopier.need_advanced": "Turn on advanced tooltips (F3+H) to copy the item ID"
+}

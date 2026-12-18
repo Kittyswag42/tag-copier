@@ -1,4 +1,4 @@
-package com.kittyswag.tagcopier;
+package com.kittyswag.itemidcopier;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -21,36 +21,36 @@ import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 
-@Mod(value = TagCopier.MODID, dist = Dist.CLIENT)
-public class TagCopier {
-    public static final String MODID = "tagcopier";
+@Mod(value = ItemIdCopier.MODID, dist = Dist.CLIENT)
+public class ItemIdCopier {
+    public static final String MODID = "itemidcopier";
 
-    public static final KeyMapping COPY_TAGS = new KeyMapping(
-            "key.tagcopier.copy_tags",
+    public static final KeyMapping COPY_ID = new KeyMapping(
+            "key.itemidcopier.copy_id",
             KeyConflictContext.UNIVERSAL,
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_K,
-            "key.categories.tagcopier");
+            "key.categories.itemidcopier");
 
-    public TagCopier(IEventBus modBus) {
+    public ItemIdCopier(IEventBus modBus) {
         modBus.addListener(this::registerKeys);
         NeoForge.EVENT_BUS.addListener(this::onScreenKey);
         NeoForge.EVENT_BUS.addListener(this::onTick);
     }
 
     private void registerKeys(RegisterKeyMappingsEvent event) {
-        event.register(COPY_TAGS);
+        event.register(COPY_ID);
     }
 
     /** Inventory, chest, creative and similar screens: copy the item ID of the slot under the mouse. */
     private void onScreenKey(ScreenEvent.KeyPressed.Pre event) {
         if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)) return;
-        if (!COPY_TAGS.matches(event.getKeyCode(), event.getScanCode())) return;
+        if (!COPY_ID.matches(event.getKeyCode(), event.getScanCode())) return;
         // Don't steal the letter while typing in a search or rename box.
         if (screen.getFocused() instanceof EditBox box && box.canConsumeInput()) return;
         Slot slot = screen.getSlotUnderMouse();
         if (slot == null || !slot.hasItem()) return;
-        copyTags(slot.getItem());
+        copyId(slot.getItem());
         event.setCanceled(true);
     }
 
@@ -58,25 +58,25 @@ public class TagCopier {
     private void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) {
-            while (COPY_TAGS.consumeClick()) { /* discard */ }
+            while (COPY_ID.consumeClick()) { /* discard */ }
             return;
         }
-        while (COPY_TAGS.consumeClick()) {
+        while (COPY_ID.consumeClick()) {
             ItemStack held = mc.player.getMainHandItem();
-            if (!held.isEmpty()) copyTags(held);
+            if (!held.isEmpty()) copyId(held);
         }
     }
 
-    private static void copyTags(ItemStack stack) {
+    private static void copyId(ItemStack stack) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         if (!mc.options.advancedItemTooltips) {
-            mc.player.displayClientMessage(Component.translatable("message.tagcopier.need_advanced"), true);
+            mc.player.displayClientMessage(Component.translatable("message.itemidcopier.need_advanced"), true);
             return;
         }
         String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         mc.keyboardHandler.setClipboard(id);
-        mc.player.displayClientMessage(Component.translatable("message.tagcopier.copied", id), true);
+        mc.player.displayClientMessage(Component.translatable("message.itemidcopier.copied", id), true);
         mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
     }
 }

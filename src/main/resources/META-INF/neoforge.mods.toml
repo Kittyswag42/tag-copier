@@ -3,19 +3,19 @@ loaderVersion="[4,)"
 license="MIT"
 
 [[mods]]
-modId="tagcopier"
-version="0.2.0"
-displayName="Tag Copier"
+modId="itemidcopier"
+version="0.3.0"
+displayName="Item ID Copier"
 description='Press a key while hovering an item to copy its item ID (like minecraft:oak_log) to the clipboard. Needs advanced tooltips (F3+H) on.'
 
-[[dependencies.tagcopier]]
+[[dependencies.itemidcopier]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.0,)"
 ordering="NONE"
 side="CLIENT"
 
-[[dependencies.tagcopier]]
+[[dependencies.itemidcopier]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1,1.22)"
